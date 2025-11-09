@@ -13,9 +13,7 @@ To use the Midnight theme:
 1. Add the following to your site's `_config.yml`:
 
     ```yml
-    remote_theme: pages-themes/midnight@v0.2.0
-    plugins:
-    - jekyll-remote-theme # add this line to the plugins list if you already have one
+    theme: jekyll-theme-midnight
     ```
 
 2. Optionally, if you'd like to preview your site on your computer, add the following to your site's `Gemfile`:
