@@ -20,7 +20,10 @@
   <body>
       <div id="header">
         <nav>
-          <ul>
+          <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+            <span class="menu-icon"></span>
+          </button>
+          <ul id="nav-menu">
             <li class="fork"><a href="{{ site.github.repository_url }}">View On GitHub</a></li>
             {% if site.show_downloads %}
               <li class="downloads"><a href="{{ site.github.zip_url }}">ZIP</a></li>
@@ -30,6 +33,16 @@
           </ul>
         </nav>
       </div><!-- end header -->
+      <script>
+        (function () {
+          var header = document.getElementById("header");
+          var toggle = header.querySelector(".menu-toggle");
+          toggle.addEventListener("click", function () {
+            var open = header.classList.toggle("menu-open");
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        })();
+      </script>
 
     <div class="wrapper">
 

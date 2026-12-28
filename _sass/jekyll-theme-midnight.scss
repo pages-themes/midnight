@@ -228,6 +228,10 @@ dt {
       }
     }
   }
+
+  .menu-toggle {
+    display: none;
+  }
 }
 
 section {
@@ -302,13 +306,98 @@ section {
 @media print, screen and (max-width: 480px) {
 
   #header {
-    margin-top: -20px;
+    height: auto;
+    min-height: 44px;
+
+    nav {
+      margin: 0 auto;
+      padding: 6px 10px;
+      background: none;
+
+      ul {
+        display: none;
+
+        li {
+          display: block;
+          line-height: 1.5;
+
+          a {
+            display: block;
+            margin-top: 0;
+          }
+
+          &.fork,
+          &.title,
+          &.downloads {
+            float: none;
+            margin: 8px 0 0 0;
+          }
+
+          &.title {
+            order: 1;
+          }
+
+          &.downloads {
+            order: 2;
+          }
+        }
+      }
+    }
+
+    &.menu-open nav ul {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 4px;
+    }
+
+    .menu-toggle {
+      display: block;
+      position: relative;
+      width: 40px;
+      height: 32px;
+      margin: 0 0 0 auto;
+      padding: 0;
+      cursor: pointer;
+      border: 1px solid #5d910b;
+      border-radius: 2px;
+      background-color: #93bd20;
+      background: linear-gradient(#93bd20, #659e10);
+      box-shadow: inset 0px 1px 0px rgba(255,255,255,.3), 0px 3px 7px rgba(0,0,0,.7);
+
+      .menu-icon,
+      .menu-icon::before,
+      .menu-icon::after {
+        position: absolute;
+        left: 50%;
+        width: 18px;
+        height: 2px;
+        margin-left: -9px;
+        background: white;
+      }
+
+      .menu-icon {
+        top: 50%;
+        margin-top: -1px;
+      }
+
+      .menu-icon::before,
+      .menu-icon::after {
+        content: "";
+        left: 0;
+        margin-left: 0;
+      }
+
+      .menu-icon::before {
+        top: -6px;
+      }
+
+      .menu-icon::after {
+        top: 6px;
+      }
+    }
   }
 
   section {
     margin-top: 40px;
-  }
-  nav {
-    display: none;
   }
 }
